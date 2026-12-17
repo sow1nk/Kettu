@@ -435,7 +435,7 @@ function writeV2Routing(map: YAMLMap, outcomes: readonly WorkflowAstOutcome[]): 
     deleteKey(map, 'branches')
     if (single.end) {
       setScalar(map, 'next', single.end)
-    } else if (single.to.length === 1) {
+    } else if (single.to.length === 1 && single.to[0] !== 'done' && single.to[0] !== 'dropped') {
       setScalar(map, 'next', single.to[0]!)
     } else {
       setStringList(map, 'next', single.to, { flow: true })
